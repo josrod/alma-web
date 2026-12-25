@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Alma Motion</title>
-<meta name="claude:search" content="Sitio de presentación de Alma Motion, estudio de imagen y vídeo creados con inteligencia artificial. Portada azul cobalto con arcos al cielo y una escalera roja por la que sube un punto, galería con filtros por tipo de obra, servicios y contacto por Instagram. Portfolio, página web de estudio creativo.">
+<meta name="claude:search" content="Sitio de presentación de Alma Motion, estudio de imagen y vídeo creados con inteligencia artificial. Portada azul cobalto con una ilustración enmarcada en arco y una escalera roja por la que sube un punto, galería con filtros por tipo de obra, servicios y contacto por Instagram. Portfolio, página web de estudio creativo.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Alma Motion crea imágenes fotorrealistas, imágenes artísticas y vídeo con inteligencia artificial.">
 <meta property="og:title" content="Alma Motion">
@@ -24,42 +24,31 @@
     <a href="#contacto">Contacto</a>
   </nav>
   <div class="ancho titular">
+    <div>
     <h1><span>Alma</span> <span class="contorno">Motion</span></h1>
     <p>Imágenes y vídeo creados con inteligencia artificial, desde la foto que parece real hasta la que solo existe en la cabeza.</p>
     <div class="acciones">
       <a class="boton" href="#obra">Ver la obra</a>
       <button class="boton borde" id="mover" type="button">Poner en movimiento</button>
     </div>
+    </div>
+    <figure class="ilustracion"><img src="imagenes/ilustracion-alma.jpg" width="945" height="1266" alt="Edificio azul cobalto con arcos abiertos al cielo y escaleras rojas, figuras en silueta que pintan y suben, y plantas y una cuerda verde lima"></figure>
   </div>
-  <div class="escena">
-    <canvas aria-hidden="true"></canvas>
-    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
-    <defs>
-    <linearGradient id="bote"><stop stop-color="#a87420"/><stop offset=".4" stop-color="#f0cd85"/><stop offset="1" stop-color="#b98328"/></linearGradient>
-    <mask id="hueco"><path fill="#fff" d="M-10 -10h1460v920H-10z"/><path fill="#000" d="M780 498.0V202.0a52.0 52.0 0 0 1 104 0V498.0a52.0 52.0 0 0 1 -104 0z"/><path fill="#000" d="M930 438.0V202.0a52.0 52.0 0 0 1 104 0V438.0a52.0 52.0 0 0 1 -104 0z"/><path fill="#000" d="M1080 378.0V202.0a52.0 52.0 0 0 1 104 0V378.0a52.0 52.0 0 0 1 -104 0z"/></mask>
-    <mask id="canto"><path fill="#fff" d="M0 0h1440v900H0z"/><path fill="#000" d="M734 490.0V210.0a52.0 52.0 0 0 1 104 0V490.0a52.0 52.0 0 0 1 -104 0z"/><path fill="#000" d="M884 430.0V210.0a52.0 52.0 0 0 1 104 0V430.0a52.0 52.0 0 0 1 -104 0z"/><path fill="#000" d="M1034 370.0V210.0a52.0 52.0 0 0 1 104 0V370.0a52.0 52.0 0 0 1 -104 0z"/></mask>
-    </defs>
-    <path fill="#174a8b" mask="url(#hueco)" d="M-10 -10h1460v920H-10z"/>
-    <g mask="url(#canto)" fill="#d63a17"><path d="M780 498.0V202.0a52.0 52.0 0 0 1 104 0V498.0a52.0 52.0 0 0 1 -104 0z"/><path d="M930 438.0V202.0a52.0 52.0 0 0 1 104 0V438.0a52.0 52.0 0 0 1 -104 0z"/><path d="M1080 378.0V202.0a52.0 52.0 0 0 1 104 0V378.0a52.0 52.0 0 0 1 -104 0z"/></g>
-    <path fill="#0a274e" d="M750 910L750 872L834 858L834 828L918 814L918 784L1002 770L1002 740L1086 726L1086 696L1170 682L1170 652L1254 638L1254 608L1338 594L1338 564L1422 550L1422 520L1506 506L1506 476L1590 462L1590 432L1674 418L1674 388L1758 374L1758 344L1842 330V910z"/>
-    <path fill="#0e3568" d="M500 910V872h250V910z"/>
-    <path fill="#5b97d3" d="M1508 344h250l84 -14h-250z"/><path class="peldano" style="transition-delay:1.56s" d="M1508 344h250v30h-250z"/>
-    <path fill="#5b97d3" d="M1424 388h250l84 -14h-250z"/><path class="peldano" style="transition-delay:1.43s" d="M1424 388h250v30h-250z"/>
-    <path fill="#5b97d3" d="M1340 432h250l84 -14h-250z"/><path class="peldano" style="transition-delay:1.30s" d="M1340 432h250v30h-250z"/>
-    <path fill="#5b97d3" d="M1256 476h250l84 -14h-250z"/><path class="peldano" style="transition-delay:1.17s" d="M1256 476h250v30h-250z"/>
-    <path fill="#5b97d3" d="M1172 520h250l84 -14h-250z"/><path class="peldano" style="transition-delay:1.04s" d="M1172 520h250v30h-250z"/>
-    <path fill="#5b97d3" d="M1088 564h250l84 -14h-250z"/><path class="peldano" style="transition-delay:0.91s" d="M1088 564h250v30h-250z"/>
-    <path fill="#5b97d3" d="M1004 608h250l84 -14h-250z"/><path class="peldano" style="transition-delay:0.78s" d="M1004 608h250v30h-250z"/>
-    <path fill="#5b97d3" d="M920 652h250l84 -14h-250z"/><path class="peldano" style="transition-delay:0.65s" d="M920 652h250v30h-250z"/>
-    <path fill="#5b97d3" d="M836 696h250l84 -14h-250z"/><path class="peldano" style="transition-delay:0.52s" d="M836 696h250v30h-250z"/>
-    <path fill="#5b97d3" d="M752 740h250l84 -14h-250z"/><path class="peldano" style="transition-delay:0.39s" d="M752 740h250v30h-250z"/>
-    <path fill="#5b97d3" d="M668 784h250l84 -14h-250z"/><path class="peldano" style="transition-delay:0.26s" d="M668 784h250v30h-250z"/>
-    <path fill="#5b97d3" d="M584 828h250l84 -14h-250z"/><path class="peldano" style="transition-delay:0.13s" d="M584 828h250v30h-250z"/>
-    <path fill="#5b97d3" d="M500 872h250l84 -14h-250z"/><path class="peldano" style="transition-delay:0.00s" d="M500 872h250v30h-250z"/>
-    <g><path fill="url(#bote)" d="M1368 464v44a19 6 0 0 0 38 0v-44z"/><ellipse cx="1387" cy="464" rx="19" ry="6" fill="#f0441e" stroke="#d9a441" stroke-width="2.500"/></g>
-    <g class="cuerda" fill="none" stroke="#7ac74f" stroke-width="6" stroke-linecap="round"><path d="M1335 96C1331 140 1339 190 1335 232"/><circle cx="1335" cy="94" r="7" fill="#0a274e" stroke="none"/><path d="M1335 232c-26 6-20 34 2 30s18-32-4-26 8 26 4 50"/></g>
-    <circle id="punto" r="21" cx="538" cy="846" fill="#f0441e"/></svg>
-  </div>
+  <svg class="subida" viewBox="0 0 1440 250" aria-hidden="true">
+    <path class="peldano" style="transition-delay:0.00s" d="M0 250v-12h121v12z"/>
+    <path class="peldano" style="transition-delay:0.13s" d="M120 250v-28h121v28z"/>
+    <path class="peldano" style="transition-delay:0.26s" d="M240 250v-44h121v44z"/>
+    <path class="peldano" style="transition-delay:0.39s" d="M360 250v-60h121v60z"/>
+    <path class="peldano" style="transition-delay:0.52s" d="M480 250v-76h121v76z"/>
+    <path class="peldano" style="transition-delay:0.65s" d="M600 250v-92h121v92z"/>
+    <path class="peldano" style="transition-delay:0.78s" d="M720 250v-108h121v108z"/>
+    <path class="peldano" style="transition-delay:0.91s" d="M840 250v-124h121v124z"/>
+    <path class="peldano" style="transition-delay:1.04s" d="M960 250v-140h121v140z"/>
+    <path class="peldano" style="transition-delay:1.17s" d="M1080 250v-156h121v156z"/>
+    <path class="peldano" style="transition-delay:1.30s" d="M1200 250v-172h121v172z"/>
+    <path class="peldano" style="transition-delay:1.43s" d="M1320 250v-188h121v188z"/>
+    <circle id="punto" r="20" cx="54" cy="218" fill="#f0441e"/>
+  </svg>
 </header>
 <main>
   <section class="obra ancho" id="obra">
