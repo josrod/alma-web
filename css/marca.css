@@ -1,12 +1,19 @@
-/* Estilo de marca. PROVISIONAL: aquí se cambian los colores y las letras de todo el sitio. */
-@font-face{font-family:"Anybody";src:url(../fuentes/anybody.woff2) format("woff2");font-weight:100 900;font-stretch:50% 150%;font-display:swap}
-@font-face{font-family:"Instrument Sans";src:url(../fuentes/instrument-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
+/* Sistema de marca de Alma: paleta, letras y motivos propuestos por Catalina. */
+@font-face{font-family:"Bricolage Grotesque";src:url(../fuentes/bricolage-grotesque.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Archivo";src:url(../fuentes/archivo.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{
-  --fondo:#ffffff;
-  --tinta:#26091c;
-  --campo:#ffc6d3;      /* bandas de color */
-  --acento:#c9260f;     /* botones y foco */
-  --sobre-acento:#ffffff;
-  --letra-titulos:"Anybody","Arial Black",sans-serif;
-  --letra-texto:"Instrument Sans",system-ui,sans-serif;
+  --cobalto:#174a8b;        /* principal: fondos y estructura */
+  --cobalto-hondo:#0e3568;
+  --cobalto-noche:#0a274e;
+  --rojo:#f0441e;           /* solo para lo que se toca o se lee primero */
+  --rojo-hondo:#c93312;
+  --cielo:#6fa8dc;
+  --cielo-claro:#c9dff5;
+  --nube:#f2f7ff;           /* fondo claro */
+  --lima:#7ac74f;           /* un único toque por pieza */
+  --tinta:#10131a;
+  --dorado:#d9a441;         /* detalles pequeños */
+  --titulos:"Bricolage Grotesque","Archivo",sans-serif;
+  --texto:"Archivo",system-ui,sans-serif;
+  --arco:16rem 16rem 14px 14px;
 }

@@ -25,12 +25,24 @@
   }
   const activar = (e, si) => { e.activa = si; arrancar(); };
 
-  /* Portada: el título se ensancha a la vez que la imagen se pone en marcha. */
-  const h1 = document.querySelector("h1"), mover = document.getElementById("mover");
-  const portada = escena(document.querySelector(".portada canvas"), 0, v => h1.style.setProperty("--anchura", (70 + 62 * v).toFixed(1)));
-  const ponerPortada = si => { activar(portada, si); mover.textContent = si ? "Dejar quieta" : "Poner en movimiento"; };
+  /* Portada: el punto de la marca sube la escalera, los peldaños se pintan y la cuerda se mece. */
+  const cabecera = document.querySelector(".portada"), mover = document.getElementById("mover");
+  const punto = document.getElementById("punto"), cuerda = document.querySelector(".cuerda");
+  const PELDANOS = 13, INICIO = 538, SUELO = 846, PASO = 84, ALTO = 44, RITMO = 1.1;
+  const portada = escena(document.querySelector(".escena canvas"), 5, () => {
+    const s = (portada.t - portada.t0) * RITMO % (PELDANOS + 1), i = Math.floor(s), f = s - i;
+    const salto = Math.max(0, (f - .25) / .75);           // espera un poco en cada peldaño
+    punto.setAttribute("cx", (INICIO + (i + salto) * PASO).toFixed(1));
+    punto.setAttribute("cy", (SUELO - (i + salto) * ALTO - Math.sin(salto * Math.PI) * 46).toFixed(1));
+    cuerda.style.transform = `rotate(${(Math.sin(portada.t * 1.3) * 2.2 * portada.v).toFixed(2)}deg)`;
+  });
+  portada.t0 = portada.t;
+  const ponerPortada = si => {
+    if (si) cabecera.classList.remove("sin-pintar");
+    activar(portada, si); mover.textContent = si ? "Dejar quieto" : "Poner en movimiento";
+  };
   mover.addEventListener("click", () => ponerPortada(!portada.activa));
-  if (calma) h1.style.setProperty("--anchura", 100); else setTimeout(() => ponerPortada(true), 700);
+  if (!calma) { cabecera.classList.add("sin-pintar"); setTimeout(() => ponerPortada(true), 700); }
 
   /* Galería */
   const galeria = document.querySelector(".galeria"), piezas = [];
@@ -49,11 +61,12 @@
         const l = el("canvas"); marco.append(l); const e = escena(l, o.muestra); poner = si => activar(e, si);
       }
       let fijo = false;
-      const estado = si => { poner(si); senal.textContent = si ? "Pausar" : "Reproducir"; };
+      const animar = si => { poner(si); marco.classList.toggle("viva", si); };
+      const estado = si => { animar(si); senal.textContent = si ? "Pausar" : "Reproducir"; };
       marco.addEventListener("click", () => { fijo = !fijo; marco.setAttribute("aria-pressed", fijo); estado(fijo); });
       if (!calma) {
-        marco.addEventListener("pointerenter", ev => { if (ev.pointerType === "mouse" && !fijo) poner(true); });
-        marco.addEventListener("pointerleave", ev => { if (ev.pointerType === "mouse" && !fijo) poner(false); });
+        marco.addEventListener("pointerenter", ev => { if (ev.pointerType === "mouse" && !fijo) animar(true); });
+        marco.addEventListener("pointerleave", ev => { if (ev.pointerType === "mouse" && !fijo) animar(false); });
       }
       marco.append(senal);
     } else marco.append(el("img", { src: o.imagen, alt: o.alt, loading: "lazy" }));
