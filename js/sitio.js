@@ -5,6 +5,7 @@
   /* Escenas: la velocidad sube y baja con suavidad, y solo se dibuja mientras hay movimiento. */
   const escenas = new Set(); let previo = 0, pedido = 0;
   const arrancar = () => { if (!pedido) { previo = 0; pedido = requestAnimationFrame(cuadro); } };
+  const pinta = e => { if (e.modo !== null) Lienzo?.(e.lienzo, e.modo, e.t); };
   function cuadro(ahora) {
     const dt = previo ? Math.min((ahora - previo) / 1000, .05) : .016; previo = ahora; pedido = 0;
     let vivo = false;
@@ -13,28 +14,26 @@
       e.v += (meta - e.v) * Math.min(dt * 2.5, 1);
       if (!meta && e.v < .004) e.v = 0;
       if (!e.v && !meta) { e.alMover?.(0); continue; }
-      vivo = true; e.t += dt * e.v; Lienzo?.(e.lienzo, e.modo, e.t); e.alMover?.(e.v);
+      vivo = true; e.t += dt * e.v; pinta(e); e.alMover?.(e.v);
     }
     if (vivo) pedido = requestAnimationFrame(cuadro);
   }
-  const vista = new IntersectionObserver(xs => { for (const x of xs) { const e = x.target.escena; e.visible = x.isIntersecting; if (e.visible) { Lienzo?.(e.lienzo, e.modo, e.t); if (e.activa) arrancar(); } } }, { rootMargin: "150px" });
-  const talla = new ResizeObserver(xs => { for (const x of xs) { const e = x.target.escena; if (e.visible) Lienzo?.(e.lienzo, e.modo, e.t); } });
+  const vista = new IntersectionObserver(xs => { for (const x of xs) { const e = x.target.escena; e.visible = x.isIntersecting; if (e.visible) { pinta(e); if (e.activa) arrancar(); } } }, { rootMargin: "150px" });
+  const talla = new ResizeObserver(xs => { for (const x of xs) { const e = x.target.escena; if (e.visible) pinta(e); } });
   function escena(lienzo, modo, alMover) {
     const e = { lienzo, modo, alMover, t: 4 + modo * 3, v: 0, activa: false, visible: false };
     lienzo.escena = e; escenas.add(e); vista.observe(lienzo); talla.observe(lienzo); return e;
   }
   const activar = (e, si) => { e.activa = si; arrancar(); };
 
-  /* Portada: el punto de la marca sube la escalera, los peldaños se pintan y la cuerda se mece. */
+  /* Portada: los peldaños se pintan y el punto de la marca sube por ellos. */
   const cabecera = document.querySelector(".portada"), mover = document.getElementById("mover");
-  const punto = document.getElementById("punto"), cuerda = document.querySelector(".cuerda");
-  const PELDANOS = 13, INICIO = 538, SUELO = 846, PASO = 84, ALTO = 44, RITMO = 1.1;
-  const portada = escena(document.querySelector(".escena canvas"), 5, () => {
-    const s = (portada.t - portada.t0) * RITMO % (PELDANOS + 1), i = Math.floor(s), f = s - i;
+  const punto = document.getElementById("punto"), RITMO = 1.1;
+  const portada = escena(document.querySelector(".subida"), null, () => {
+    const s = (portada.t - portada.t0) * RITMO % 13, i = Math.floor(s), f = s - i;
     const salto = Math.max(0, (f - .25) / .75);           // espera un poco en cada peldaño
-    punto.setAttribute("cx", (INICIO + (i + salto) * PASO).toFixed(1));
-    punto.setAttribute("cy", (SUELO - (i + salto) * ALTO - Math.sin(salto * Math.PI) * 46).toFixed(1));
-    cuerda.style.transform = `rotate(${(Math.sin(portada.t * 1.3) * 2.2 * portada.v).toFixed(2)}deg)`;
+    punto.setAttribute("cx", (54 + (i + salto) * 120).toFixed(1));
+    punto.setAttribute("cy", (218 - (i + salto) * 16 - Math.sin(salto * Math.PI) * 34).toFixed(1));
   });
   portada.t0 = portada.t;
   const ponerPortada = si => {
