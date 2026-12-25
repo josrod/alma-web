@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Alma Motion</title>
+<meta name="claude:search" content="Sitio de presentación de Alma Motion, estudio de imagen y vídeo creados con inteligencia artificial. Portada roja a pantalla completa que se pone en movimiento, galería con filtros por tipo de obra, servicios y contacto por Instagram. Portfolio, página web de estudio creativo.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Alma Motion crea imágenes fotorrealistas, imágenes artísticas y vídeo con inteligencia artificial.">
+<meta property="og:title" content="Alma Motion">
+<meta property="og:description" content="Imágenes fotorrealistas, imágenes artísticas y vídeo creados con inteligencia artificial.">
+<meta property="og:locale" content="es_ES">
+<meta name="theme-color" content="#7d1236">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/marca.css">
+<link rel="stylesheet" href="css/sitio.css">
+</head>
+<body>
+<a class="saltar" href="#obra">Ir a la obra</a>
+<header class="portada" id="inicio">
+  <canvas aria-hidden="true"></canvas>
+  <nav class="ancho" aria-label="Principal">
+    <a href="#inicio">Alma Motion</a>
+    <a href="#obra">Obra</a>
+    <a href="#que-hago">Qué hago</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+  <div class="ancho titular">
+    <h1><span>Alma</span> <span>Motion</span></h1>
+    <div class="presenta">
+      <p>Imágenes y vídeo creados con inteligencia artificial, desde la foto que parece real hasta la que solo existe en la cabeza.</p>
+      <button class="boton" id="mover" type="button">Poner en movimiento</button>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="obra ancho" id="obra">
+    <div class="cabecera">
+      <h2>Obra</h2>
+      <div class="filtros" role="group" aria-label="Filtrar la obra por tipo"></div>
+    </div>
+    <div class="galeria"></div>
+    <p class="aviso" id="aviso" hidden>Estas piezas son muestras provisionales, dibujadas con código, y ocupan el sitio de las obras definitivas.</p>
+    <noscript><p>Activa JavaScript para ver la galería, o visita <a href="https://www.instagram.com/almamotion.studio">@almamotion.studio en Instagram</a>.</p></noscript>
+  </section>
+  <section class="hago" id="que-hago">
+    <div class="ancho">
+      <h2>Qué hago</h2>
+      <dl>
+        <div><dt>Imagen fotorrealista</dt><dd>Retratos, producto, espacios y escenas con luz y textura de fotografía, sin necesidad de montar una sesión.</dd></div>
+        <div><dt>Imagen artística</dt><dd>Ilustración, collage, mundos imaginados. Imágenes que no intentan parecer una foto y tienen un estilo propio.</dd></div>
+        <div><dt>Vídeo</dt><dd>Piezas cortas que nacen de una idea o de una imagen fija a la que se le da movimiento, pensadas para pantalla y redes.</dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+<section class="contacto" id="contacto">
+  <div class="ancho">
+    <h2>Cuéntame qué imaginas</h2>
+    <p>El trabajo más reciente está en Instagram. Si tienes una idea o una pregunta, escríbeme por allí con un mensaje directo.</p>
+    <a class="boton" href="https://www.instagram.com/almamotion.studio" rel="me noopener">Escribir a @almamotion.studio</a>
+    <footer><span>Alma Motion</span><span>Imágenes creadas con inteligencia artificial</span></footer>
+  </div>
+</section>
+<script src="js/obras.js"></script>
+<script src="js/lienzo.js"></script>
+<script src="js/sitio.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+/* Estilo de marca. PROVISIONAL: aquí se cambian los colores y las letras de todo el sitio. */
+@font-face{font-family:"Anybody";src:url(../fuentes/anybody.woff2) format("woff2");font-weight:100 900;font-stretch:50% 150%;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(../fuentes/instrument-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{
+  --fondo:#ffffff;
+  --tinta:#26091c;
+  --campo:#ffc6d3;      /* bandas de color */
+  --acento:#c9260f;     /* botones y foco */
+  --sobre-acento:#ffffff;
+  --letra-titulos:"Anybody","Arial Black",sans-serif;
+  --letra-texto:"Instrument Sans",system-ui,sans-serif;
+}

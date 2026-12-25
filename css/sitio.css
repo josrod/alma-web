@@ -1,0 +1,72 @@
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:1rem}
+body{margin:0;background:var(--fondo);color:var(--tinta);font:1.0625rem/1.55 var(--letra-texto);overflow-x:clip}
+a{color:inherit;text-underline-offset:.2em}
+h1,h2,h3,p,figure{margin:0}
+h1,h2{font-family:var(--letra-titulos);line-height:1;text-wrap:balance}
+h2{font-size:clamp(2rem,5vw,3.25rem);font-weight:750;font-stretch:115%}
+h3{font-size:1.5rem;line-height:1.2;font-weight:600}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--acento);outline-offset:3px}
+.saltar{position:absolute;left:1rem;top:-5rem;z-index:5;background:var(--fondo);padding:.75rem 1rem}
+.saltar:focus{top:1rem}
+.ancho{width:min(100% - 2.5rem,77rem);margin-inline:auto}
+
+/* Portada */
+.portada{position:relative;min-height:min(100svh,60rem);display:flex;flex-direction:column;color:#fff;background:linear-gradient(150deg,#e2452b,#7d1236 60%,#2c0720);isolation:isolate;overflow:hidden}
+.portada>canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.portada::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#2c072099,#2c072000 22%,#2c072000 45%,#2c0720cc)}
+.portada :focus-visible,.pieza :focus-visible{outline-color:#fff}
+.portada nav{display:flex;flex-wrap:wrap;gap:0 1.75rem;padding-block:1rem}
+.portada nav a{display:flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none}
+.portada nav a:hover{text-decoration:underline}
+.portada nav a:first-child{margin-right:auto}
+.titular{margin-top:auto;padding-block:3rem 2.5rem;display:grid;gap:1.75rem}
+h1{font-size:clamp(4rem,15.5vw,13rem);line-height:.82;font-weight:800;font-variation-settings:"wdth" var(--anchura,70);white-space:nowrap}
+h1 span{display:block}
+.presenta{display:flex;flex-wrap:wrap;gap:1.25rem 2.5rem;align-items:center;justify-content:space-between}
+.presenta p{font-size:clamp(1.125rem,2vw,1.375rem);line-height:1.4;max-width:34ch}
+.boton{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.6rem 1.4rem;border:0;font-weight:600;text-decoration:none;background:var(--acento);color:var(--sobre-acento)}
+.portada .boton{background:#fff;color:var(--tinta);min-width:13.5rem}
+
+/* Obra */
+.obra{padding-block:clamp(3.5rem,8vw,6.5rem)}
+.cabecera{display:flex;flex-wrap:wrap;gap:1.25rem 3rem;align-items:end;justify-content:space-between;margin-bottom:2rem}
+.filtros{display:flex;flex-wrap:wrap;gap:0 1.5rem}
+.filtros button{min-height:44px;padding:0;border:0;border-bottom:3px solid transparent;background:none;font-weight:500}
+.filtros button:hover{border-color:var(--campo)}
+.filtros button[aria-pressed=true]{border-color:var(--acento)}
+.galeria{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2.25rem 1.25rem;align-items:end}
+.pieza{grid-column:span 4}
+.pieza.ancha{grid-column:span 8}
+.pieza[hidden]{display:none}
+.marco{position:relative;display:block;width:100%;height:clamp(18rem,38vw,32rem);padding:0;border:0;background:var(--campo);overflow:hidden}
+.marco>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.marco:focus-visible{outline-offset:-6px}
+.marco .senal{inset:auto auto .75rem .75rem;width:auto;height:auto;padding:.35rem .7rem;background:#fff;color:var(--tinta);font-size:.875rem;font-weight:600}
+.pieza figcaption{display:flex;flex-wrap:wrap;gap:0 1rem;justify-content:space-between;padding-top:.65rem}
+.pieza figcaption strong{font-weight:600}
+.aviso{margin-top:2rem;max-width:62ch;font-size:.9375rem}
+
+/* Qué hago */
+.hago{background:var(--campo);padding-block:clamp(3.5rem,8vw,6.5rem)}
+.hago .ancho{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:2.5rem 4rem}
+.hago dl{margin:0;display:grid;gap:2.25rem}
+.hago dt{font-size:1.5rem;line-height:1.2;font-weight:600}
+.hago dd{margin:.5rem 0 0;max-width:58ch}
+
+/* Contacto */
+.contacto{background:var(--tinta);color:#fff;padding-block:clamp(4rem,10vw,8rem) 2rem}
+.contacto h2{font-size:clamp(2.5rem,8vw,6rem);max-width:12ch}
+.contacto p{max-width:52ch;margin-block:1.5rem 2rem}
+.contacto :focus-visible{outline-color:#fff}
+.contacto footer{margin-top:clamp(4rem,9vw,7rem);display:flex;flex-wrap:wrap;gap:.5rem 2rem;justify-content:space-between;font-size:.9375rem}
+
+@media(max-width:760px){
+  .pieza{grid-column:span 6}.pieza.ancha{grid-column:1/-1}
+  .galeria{gap:1.75rem .75rem}
+  .marco{height:64vw}
+  .hago .ancho{grid-template-columns:minmax(0,1fr)}
+  .portada nav{gap:0 1.1rem}.portada nav a:first-child{flex-basis:100%}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
